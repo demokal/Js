@@ -48,49 +48,6 @@ function renderizarFlores(lista) {
 
 const estado = document.getElementById("estado");
 
-async function cargarFlores() {
-
-  try {
-
-    estado.innerHTML = `
-      <p class="text-primary text-center">
-        Cargando catálogo...
-      </p>
-    `;
-
-    const respuesta = await fetch("./json/data.json");
-
-    if (!respuesta.ok) {
-      throw new Error();
-    }
-
-    flores = await respuesta.json();
-
-    renderizarFlores(flores);
-
-    estado.innerHTML = `
-      <p class="text-success text-center">
-        Catálogo cargado correctamente.
-      </p>
-    `;
-
-  } catch {
-
-    estado.innerHTML = `
-      <p class="text-danger text-center">
-        Error al cargar los productos.
-      </p>
-    `;
-
-  } finally {
-
-    setTimeout(() => {
-      estado.innerHTML = "";
-    }, 3000);
-
-  }
-
-}
 
 cargarFlores();
 
@@ -103,20 +60,36 @@ function mostrarProducto(indice) {
 
   if (flor.stock > 0) {
 
-    carrito.push(flor);
+    const productoEnCarrito = carrito.find(
+  item => item.nombre === flor.nombre
+);
+
+if (productoEnCarrito) {
+  productoEnCarrito.cantidad++;
+} else {
+  carrito.push({
+    ...flor,
+    cantidad: 1
+  });
+}
 
     localStorage.setItem(
       "carrito",
       JSON.stringify(carrito)
     );
 
+    Swal.fire({
+  toast: true,
+  position: "top-end",
+  icon: "success",
+  title: `${flor.nombre} agregado al carrito`,
+  showConfirmButton: false,
+  timer: 800,
+  timerProgressBar: true
+});
+
     actualizarCarrito();
 
-    const modal = new bootstrap.Modal(
-      document.getElementById("modalCarrito")
-    );
-
-    modal.show();
   } else {
 
   Swal.fire({
@@ -134,31 +107,43 @@ function actualizarCarrito() {
 
   carrito.forEach((item, index) => {
 
-    const { nombre, precio, color } = item;
+    const { nombre, precio, color, cantidad } = item;
 
     contenido += `
       <div class="border-bottom mb-2 pb-2">
         <h5>${nombre}</h5>
         <p>Color: ${color}</p>
         <p>Precio: $${precio}</p>
+        <p>Cantidad: ${cantidad}</p>
+    <div class="d-flex align-items-center gap-2 mb-2">
+    <button class="btn btn-warning btn-sm"
+            onclick="restarCantidad(${index})"> -
+    </button>
+    <span>
+      <strong>${cantidad}</strong>
+    </span>
+    <button class="btn btn-success btn-sm"
+            onclick="sumarCantidad(${index})"> +
+    </button>
+</div>
 
-        <button class="btn btn-danger btn-sm"
-                onclick="eliminarDelCarrito(${index})">
-          Eliminar
-        </button>
+<p><strong>Subtotal: $${precio * cantidad}</strong></p>
       </div>
     `;
   });
 
   document.getElementById("contenidoCarrito").innerHTML = contenido;
 
-  const total = carrito.reduce(
-    (acum, item) => acum + item.precio,
-    0
-  );
+ const total = carrito.reduce(
+  (acum, item) => acum + (item.precio * item.cantidad),
+  0
+);
 
   document.getElementById("totalCarrito").textContent =
     `Total: $${total}`;
+
+    document.getElementById("contadorCarrito").textContent =
+    carrito.reduce((acum, item) => acum + item.cantidad, 0);
 }
 
 // Eliminar del carrito
@@ -195,7 +180,7 @@ document.getElementById("btnPagar").addEventListener("click", () => {
     );
 
     if (florOriginal && florOriginal.stock > 0) {
-      florOriginal.stock--;
+      florOriginal.stock -= itemCarrito.cantidad;
     }
   });
 
@@ -227,9 +212,41 @@ setTimeout(() => {
     icon: "info",
     confirmButtonText: "Entendido"
   });
-}, 3000);
+}, 1000);
 
+document.getElementById("btnVaciarCarrito").addEventListener("click", () => {
 
+  if (carrito.length === 0) {
+    Swal.fire({
+      title: "Carrito vacío",
+      text: "No hay productos para eliminar.",
+      icon: "info"
+    });
+    return;
+  }
 
+  Swal.fire({
+    title: "¿Vaciar carrito?",
+    text: "Se eliminarán todos los productos.",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Sí, vaciar",
+    cancelButtonText: "Cancelar"
+  }).then((result) => {
+
+    if (result.isConfirmed) {
+
+      carrito.length = 0;
+
+      localStorage.setItem(
+        "carrito",
+        JSON.stringify(carrito)
+      );
+
+      actualizarCarrito();
+
+    }
+  });
+});
 
 
