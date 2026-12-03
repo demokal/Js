@@ -8,7 +8,7 @@ async function cargarFlores() {
       </p>
     `;
 
-    const respuesta = await fetch("./json/data.json");
+    const respuesta = await fetch("../json/data.json");
 
     if (!respuesta.ok) {
       throw new Error();
