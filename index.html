@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FloreriaOnline</title>
+    <title>FlowerOn</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./css/style.css">
     <script src="./js/functions.js" defer></script>
@@ -15,7 +15,9 @@
 
 <body>
 <nav class="d-flex justify-content-between align-items-center py-2 ">
-    
+    <a href="#" class="text-decoration-none">
+        <p class="mb-0 logo">FlowerOn🌸</p>
+    </a>
     <ul class="nav nav-underline navDeco">
         <li class="nav-item">
             <a class="nav-link active" href="#">Inicio</a>
@@ -34,13 +36,67 @@
     </button>
 
 </nav>
+<header class="hero">
+    <div class="hero-texto">
+        <h1>Bienvenido a FlowerOn</h1>
+        <p>
+            Flores frescas para cada ocasión especial.
+            Sorprende a tus seres queridos con arreglos únicos.
+        </p>
+        <button class="btn btn-success catalogoBtn">
+            <a href="./pages/tienda.html" class="text-white text-decoration-none">
+                Ver catálogo
+            </a>
+        </button>
+
+    </div>
+    <div class="hero-slider">
+
+    <div id="carouselFlores"
+         class="carousel slide"
+         data-bs-ride="carousel"
+         data-bs-interval="3000">
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="images/Rosa.jpg"
+                     class="d-block w-100"
+                     alt="Rosa">
+            </div>
+
+            <div class="carousel-item">
+                <img src="images/Orquidea.jpg"
+                     class="d-block w-100"
+                     alt="Orquidea">
+            </div>
+
+            <div class="carousel-item">
+                <img src="images/Girasol.jpg"
+                     class="d-block w-100"
+                     alt="Girasol">
+            </div>
+
+            <div class="carousel-item">
+                <img src="images/Tulipan.jpg"
+                     class="d-block w-100"
+                     alt="Tulipan">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</header>
 
 <section>
     
 </section>
 
 <footer>
-    <p>&copy; 2023 FloreriaOnline. Todos los derechos reservados.</p>
+    <p>&copy; 2023 FlowerOn. Todos los derechos reservados.</p>
   
 </footer>
 </body>

@@ -12,13 +12,13 @@ function renderizarFlores(lista) {
   contenedor.innerHTML = "";
 
   lista.forEach((flor) => {
-    const { nombre, precio, stock, color } = flor;
+    const { nombre, precio, stock, color, imagen } = flor;
     contenedor.innerHTML += `
       <div class="col-md-3">
         <div class="card h-100 shadow producto"
              onclick="mostrarProducto(${flores.indexOf(flor)})">
 
-          <img src="https://via.placeholder.com/300x200"
+          <img src="${imagen}"
                class="card-img-top"
                alt="${nombre}">
 
@@ -45,6 +45,8 @@ function renderizarFlores(lista) {
     
   });
 }
+
+
 
 const estado = document.getElementById("estado");
 

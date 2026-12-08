@@ -1,10 +1,11 @@
 [
-  { "nombre": "Rosa", "precio": 1000, "stock": 10, "color": "Rojo" },
-  { "nombre": "Tulipan", "precio": 800, "stock": 5, "color": "Amarillo" },
-  { "nombre": "Margarita", "precio": 500, "stock": 8, "color": "Blanco" },
-  { "nombre": "Orquidea", "precio": 1500, "stock": 3, "color": "Morado" },
-  { "nombre": "Girasol", "precio": 1200, "stock": 7, "color": "Amarillo" },
-  { "nombre": "Lirio", "precio": 900, "stock": 4, "color": "Blanco" },
-  { "nombre": "Clavel", "precio": 700, "stock": 6, "color": "Rojo" },
-  { "nombre": "Hortensia", "precio": 1100, "stock": 2, "color": "Azul" }
+  { "nombre": "Rosa", "precio": 1000, "stock": 10, "color": "Rojo", "imagen": "../images/Rosa.jpg" },
+  { "nombre": "Tulipan", "precio": 800, "stock": 5, "color": "Amarillo", "imagen": "../images/Tulipan.jpg" },
+  { "nombre": "Margarita", "precio": 500, "stock": 8, "color": "Blanco", "imagen": "../images/Margarita.jpg" },
+  { "nombre": "Orquidea", "precio": 1500, "stock": 3, "color": "Morado", "imagen": "../images/Orquidea.jpg" },
+  { "nombre": "Girasol", "precio": 1200, "stock": 7, "color": "Amarillo", "imagen": "../images/Girasol.jpg" },
+  { "nombre": "Lirio", "precio": 900, "stock": 4, "color": "Blanco", "imagen": "../images/Lirio.jpg" },
+  { "nombre": "Clavel", "precio": 700, "stock": 6, "color": "Rojo", "imagen": "../images/Clavel.jpg" },
+  { "nombre": "Hortensia", "precio": 1100, "stock": 2, "color": "Azul", "imagen": "../images/Hortensia.jpg" }
 ]
+

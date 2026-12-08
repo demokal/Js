@@ -18,6 +18,7 @@ async function cargarFlores() {
 
     renderizarFlores(flores);
 
+
     estado.innerHTML = `
       <p class="text-success text-center">
         Catálogo cargado correctamente.
