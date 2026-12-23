@@ -160,9 +160,23 @@ footer{
 
 .hero-slider img{
     width: 100%;
-    height: 450px;
+    height: 550px;
     object-fit: cover;
     border-radius: 20px;
 }
 
+.hero-texto h2 {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
 
+.aboutImg{
+    object-fit: cover;
+    border-radius: 20px;
+    
+}
+
+.aboutColor {
+    background-image: linear-gradient(to left, #f5ded2, #fdedfc);
+}
