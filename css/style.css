@@ -180,3 +180,10 @@ footer{
 .aboutColor {
     background-image: linear-gradient(to left, #f5ded2, #fdedfc);
 }
+
+
+.footerTienda{
+    position:fixed;
+    bottom: 0;
+    width: 100%;
+}
