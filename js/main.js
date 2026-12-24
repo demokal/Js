@@ -51,7 +51,9 @@ function renderizarFlores(lista) {
 const estado = document.getElementById("estado");
 
 
-cargarFlores();
+if (contenedor) {
+    cargarFlores();
+}
 
 const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
 
@@ -148,29 +150,24 @@ function actualizarCarrito() {
     carrito.reduce((acum, item) => acum + item.cantidad, 0);
 }
 
-// Eliminar del carrito
-
-function eliminarDelCarrito(indice) {
-  carrito.splice(indice, 1);
-
-  localStorage.setItem(
-    "carrito",
-    JSON.stringify(carrito)
-  );
-
-  actualizarCarrito();
-}
 
 const formBuscar = document.getElementById("formBuscar");
 
-formBuscar.onsubmit = function(event) {
+if (formBuscar) {
 
-  event.preventDefault();
+  formBuscar.onsubmit = function(event) {
 
-  const busqueda = document.getElementById("buscador").value.toLowerCase();
+    event.preventDefault();
 
-  const floresFiltradas = flores.filter((flor) => flor.nombre.toLowerCase().includes(busqueda));
-  renderizarFlores(floresFiltradas);
+    const busqueda = document.getElementById("buscador").value.toLowerCase();
+
+    const floresFiltradas = flores.filter((flor) =>
+      flor.nombre.toLowerCase().includes(busqueda)
+    );
+
+    renderizarFlores(floresFiltradas);
+  };
+
 }
 
 document.getElementById("btnPagar").addEventListener("click", () => {
@@ -194,27 +191,32 @@ document.getElementById("btnPagar").addEventListener("click", () => {
   );
 
   actualizarCarrito();
-  renderizarFlores(flores);
 
-  Swal.fire({
+if (contenedor) {
+    renderizarFlores(flores);
+}
+
+Swal.fire({
     title: "¡Compra realizada!",
     text: "Gracias por elegir nuestra florería.",
     icon: "success",
     confirmButtonText: "Aceptar"
-  });
+});
 
 });
 
-cargarFlores();
 
-setTimeout(() => {
-  Swal.fire({
-    title: "📦 Estado del stock",
-    text: "El stock de flores bajara al momento de pagar, si agregas mas de las que hay, solo recibiras la cantidad acorde al stock.",
-    icon: "info",
-    confirmButtonText: "Entendido"
-  });
-}, 1000);
+
+if (window.location.pathname.includes("tienda.html")) {
+    setTimeout(() => {
+        Swal.fire({
+            title: "📦 Estado del stock",
+            text: "El stock de flores bajará al momento de pagar, si agregas más de las que hay, solo recibirás la cantidad acorde al stock.",
+            icon: "info",
+            confirmButtonText: "Entendido"
+        });
+    }, 1000);
+}
 
 document.getElementById("btnVaciarCarrito").addEventListener("click", () => {
 
@@ -251,4 +253,7 @@ document.getElementById("btnVaciarCarrito").addEventListener("click", () => {
   });
 });
 
+document.addEventListener("DOMContentLoaded", () => {
+    actualizarCarrito();
+});
 
